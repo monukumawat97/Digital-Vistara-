@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Digital Vistara — Grow Digitally</title>
+  <meta name="description" content="Digital Vistara — premium digital marketing & creative agency" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Poppins:wght@400;600;800&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--primary:#F9F5FF;--secondary:#E7D4F0;--accent:#1E1B26;--dark:#111018;--highlight:#B899D6;--soft-gray:#8E7B91;--grad-1:linear-gradient(135deg,#F7F1FF,#FEF8FF);--grad-2:linear-gradient(135deg,#DAC4EE,#F9EBFF)}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Outfit, Poppins, Sora, system-ui, sans-serif;background:var(--primary);color:var(--accent);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+    body{background:var(--grad-1)}
+    .container{max-width:1200px;margin:0 auto;padding:36px 20px}
+    .nav{position:fixed;left:0;right:0;top:18px;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;z-index:60;backdrop-filter:blur(18px);border-radius:14px;margin:0 18px;border:1px solid rgba(255,255,255,0.8);background:rgba(255,255,255,0.82);box-shadow:0 20px 45px rgba(98, 77, 121, 0.08)}
+    .brand{font-weight:800;color:var(--accent);text-decoration:none;letter-spacing:0.02em}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{color:var(--accent);text-decoration:none;font-weight:600;font-size:0.95rem;transition:color .2s}
+    .nav-links a:hover{color:var(--highlight)}
+    .nav .cta{padding:8px 16px;background:var(--highlight);color:var(--accent);border-radius:10px;font-weight:700}
+    .hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;padding-top:12px}
+    .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at top right, rgba(183, 143, 201, 0.18), transparent 28%),radial-gradient(circle at left center, rgba(255,255,255,0.86), transparent 18%);pointer-events:none}
+    .three-canvas{position:absolute;inset:0;z-index:1}
+    .hero-content{position:relative;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:28px;padding:80px 0;flex-wrap:wrap}
+    .hero-copy{max-width:620px}
+    .display{font-family:Poppins, sans-serif;font-weight:800;font-size:min(4.6rem,10vw);line-height:0.98;margin:0 0 14px;color:var(--accent);letter-spacing:-0.04em}
+    .sub{max-width:600px;color:rgba(30,27,38,0.8);font-size:1rem;line-height:1.8;margin:0 0 22px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:12px 20px;border-radius:12px;border:0;font-weight:700;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease}
+    .btn.primary{background:var(--accent);color:#F9F5FF;box-shadow:0 14px 40px rgba(34, 26, 51, 0.12)}
+    .btn.ghost{background:rgba(255,255,255,0.72);border:1px solid rgba(143, 100, 177, 0.18);color:var(--accent)}
+    .btn:hover{transform:translateY(-2px)}
+    .glass-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-self:flex-start}
+    .card{padding:18px;min-width:200px;background:rgba(255,255,255,0.78);border:1px solid rgba(148, 105, 179, 0.18);border-radius:14px;backdrop-filter:blur(18px)}
+    .stat{font-weight:800;font-size:1.6rem;margin-bottom:6px}
+    .label{color:rgba(30,27,38,0.65);font-size:.95rem}
+    .bg-typo{position:absolute;font-size:7.8rem;right:28px;bottom:12px;color:rgba(30,27,38,0.06);z-index:2;font-weight:800;pointer-events:none}
+    .section-heading{margin:0 0 14px;font-size:2.2rem;font-weight:800;color:var(--accent)}
+    .about{position:relative;overflow:hidden}
+    .about::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 20%, rgba(184,153,214,0.16), transparent 18%),radial-gradient(circle at 85% 25%, rgba(191,180,227,0.14), transparent 14%),radial-gradient(circle at 50% 80%, rgba(241,228,255,0.18), transparent 22%);pointer-events:none;animation:floatBack 18s ease-in-out infinite;z-index:1}
+    .about::after{content:'';position:absolute;left:-80px;top:10%;width:320px;height:320px;border-radius:50%;background:rgba(184,153,214,0.12);filter:blur(40px);pointer-events:none;animation:floatSoft 20s ease-in-out infinite;z-index:1}
+    .about .section-heading{position:relative;z-index:2;text-shadow:0 2px 0 rgba(255,255,255,0.8),0 6px 18px rgba(30,27,38,0.08),0 12px 30px rgba(168,138,187,0.18);transform:perspective(900px) translateZ(10px)}
+    .about .about-copy h3{position:relative;z-index:2;text-shadow:0 1px 0 rgba(255,255,255,0.8),0 8px 24px rgba(168,138,187,0.14);}
+    .about .about-copy p{position:relative;z-index:2}
+    .about-grid,.about-copy,.timeline-step{position:relative;z-index:2}
+    .section-sub{max-width:700px;color:rgba(30,27,38,0.72);font-size:1rem;line-height:1.8;margin:0 0 20px}
+    .why,.about,.services,.clients,.contact,.stats,.cta-banner{padding:64px 0}
+    .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+    .feature{padding:22px;background:rgba(255,255,255,0.85);border:1px solid rgba(148, 105, 179, 0.18);min-height:180px;border-radius:14px;backdrop-filter:blur(16px)}
+    .feature p{color:rgba(30,27,38,0.78)}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start;margin-top:28px}
+    .team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+    .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+    .service{padding:18px;min-height:200px;border-radius:14px}
+    .stat-card{padding:18px;background:rgba(255,255,255,0.82);border:1px solid rgba(148, 105, 179, 0.18);border-radius:14px;text-align:center;backdrop-filter:blur(16px)}
+    .num{font-size:1.8rem;font-weight:800;color:var(--accent)}
+    .client-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:16px}
+    .testimonial-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+    .testimonial-card{padding:20px;border-radius:18px;background:rgba(255,255,255,0.85);border:1px solid rgba(148, 105, 179, 0.18);backdrop-filter:blur(16px)}
+    .contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start;margin-top:18px}
+    .contact-form{padding:20px;border-radius:18px;background:rgba(255,255,255,0.88);border:1px solid rgba(148, 105, 179, 0.18);backdrop-filter:blur(16px)}
+    .contact-form input,.contact-form textarea{padding:12px;border-radius:12px;border:1px solid rgba(146, 109, 178, 0.22);background:rgba(255,255,255,0.94);color:var(--accent);width:100%;outline:none}
+    .contact-details{padding:20px;border-radius:18px;background:rgba(255,255,255,0.88);border:1px solid rgba(148, 105, 179, 0.18);backdrop-filter:blur(16px)}
+    .footer{padding:20px 0;color:rgba(30,27,38,0.68)}
+    .socials{color:rgba(30,27,38,0.68)}
+    .cursor{position:fixed;left:0;top:0;width:34px;height:34px;border-radius:50%;pointer-events:none;z-index:200;mix-blend-mode:screen;transform:translate(-50%,-50%);box-shadow:0 0 24px 6px rgba(168, 138, 187, 0.16);border:1px solid rgba(168, 138, 187, 0.24);background:rgba(255,255,255,0.18)}
+    .preloader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.95);color:var(--accent);font-weight:800;font-size:22px;z-index:9999}
+    @keyframes floatBack{0%{transform:translate(0,0)}50%{transform:translate(18px,-18px)}100%{transform:translate(0,0)}}
+    @keyframes floatSoft{0%{transform:translate(0,0)}50%{transform:translate(12px,12px)}100%{transform:translate(0,0)}}
+    @media(max-width:1080px){.hero-content{padding:64px 0}.features,.service-grid,.testimonial-row,.team-grid,.client-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-grid{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}}
+    @media(max-width:720px){.nav{margin:0 12px;padding:10px 14px}.hero{min-height:100vh}.hero-content{padding:48px 0}.bg-typo{display:none}.display{font-size:2.8rem}.nav-links{flex-wrap:wrap;gap:8px}.container{padding:22px 14px}.glass-cards{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div id="preloader" class="preloader">DV</div>
+  <header class="nav glass sticky">
+    <a class="brand" href="#hero">Digital Vistara</a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#clients">Clients</a>
+      <a href="#contact" class="cta">Contact</a>
+    </nav>
+  </header>
+  <section id="hero" class="hero">
+    <canvas id="three-canvas" class="three-canvas"></canvas>
+    <div class="hero-content container">
+      <div class="hero-copy">
+        <h1 class="display">Complete Digital Growth Solutions</h1>
+        <p class="sub">Grow your business with smart <strong>Digital Marketing, SEO, Website Development, Branding, Social Media Management & Performance Marketing</strong>.</p>
+        <div class="actions">
+          <button class="btn primary" id="getStarted">Get Started</button>
+          <button class="btn ghost" id="bookConsult">Book Free Consultation</button>
+        </div>
+      </div>
+      <div class="glass-cards">
+        <div class="card glass"><div class="stat">+120%</div><div class="label">Avg ROI Increase</div></div>
+        <div class="card glass"><div class="stat">350+</div><div class="label">Projects Delivered</div></div>
+      </div>
+    </div>
+    <div class="bg-typo">Digital Vistara</div>
+  </section>
+  <main>
+    <section class="why container" id="why">
+      <h2 class="section-heading">Why Choose Us?</h2>
+      <p class="section-sub">We deliver full digital support with a strong focus on growth, creativity, and measurable results.</p>
+      <div class="features">
+        <div class="feature glass"><h3>Result-Oriented Strategy</h3><p>Decisions aligned to your business goals and ROI.</p></div>
+        <div class="feature glass"><h3>Affordable Digital Solutions</h3><p>Smart packages for every growth stage and business size.</p></div>
+        <div class="feature glass"><h3>Expert Creative Team</h3><p>Designers, marketers, and strategists who build premium brand experiences.</p></div>
+        <div class="feature glass"><h3>Business Growth Focused</h3><p>Campaigns designed to scale traffic, leads, and conversions.</p></div>
+        <div class="feature glass"><h3>Complete Digital Support</h3><p>From launch to optimization, we support your digital journey end-to-end.</p></div>
+      </div>
+    </section>
+    <section class="about container" id="about">
+      <h2 class="section-heading">About Us</h2>
+      <p class="section-sub">Digital Vistara is a result-driven digital agency helping brands grow online with powerful marketing strategies, creative content, and scalable digital solutions.</p>
+      <div class="about-grid">
+        <div class="about-copy glass">
+          <h3>Company Introduction</h3>
+          <p>Digital Vistara is a results-driven digital agency helping brands grow online with powerful marketing strategies, creative content, and scalable digital solutions.</p>
+          <div class="about-cards">
+            <div class="mini-card"><h4>Mission</h4><p>Accelerate growth through elegant digital ecosystems and compelling creative.</p></div>
+            <div class="mini-card"><h4>Vision</h4><p>Be the trusted partner for growth-driven brands that aspire to global impact.</p></div>
+          </div>
+        </div>
+        <div>
+          <div class="timeline">
+            <div class="timeline-step glass"><h4>2021</h4><p>Founded to power startups with digital marketing that feels premium and unforgettable.</p></div>
+            <div class="timeline-step glass"><h4>2022</h4><p>Expanded into performance design, SEO, and social-first campaign ecosystems.</p></div>
+            <div class="timeline-step glass"><h4>2024</h4><p>Delivered 350+ campaigns and established a reputation for cinematic digital launches.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="team-grid">
+        <div class="team-member glass"><div class="team-avatar">CV</div><h4>Creative Director</h4><p>Designs visionary brand stories and immersive campaign experiences.</p></div>
+        <div class="team-member glass"><div class="team-avatar">SG</div><h4>Growth Lead</h4><p>Builds performance frameworks and delivers measurable digital returns.</p></div>
+        <div class="team-member glass"><div class="team-avatar">AM</div><h4>Technical Lead</h4><p>Ensures every digital product is fast, scalable, and beautifully engineered.</p></div>
+      </div>
+    </section>
+    <section class="services container" id="services">
+      <h2 class="section-heading">Our Services</h2>
+      <p class="section-sub">A full-stack digital services portfolio designed to grow your business with high-impact strategy, creative execution, and performance optimization.</p>
+      <div class="service-grid">
+        <article class="service glass"><div class="icon">🌐</div><h4>Website Development</h4><p>Custom websites, landing pages, e-commerce platforms, API integrations, and CRM systems.</p></article>
+        <article class="service glass"><div class="icon">🔎</div><h4>SEO & Content Marketing</h4><p>Website SEO, keyword strategy, blog writing, YouTube SEO and conversion-focused copy.</p></article>
+        <article class="service glass"><div class="icon">📱</div><h4>Social Media Management</h4><p>Content planning, posting, engagement, and influencer collaboration for social growth.</p></article>
+        <article class="service glass"><div class="icon">🎯</div><h4>Meta & Google Ads</h4><p>Ad campaigns, lead generation, retargeting, and ROI-focused performance marketing.</p></article>
+        <article class="service glass"><div class="icon">🎨</div><h4>Branding & Creative Design</h4><p>Logo design, brand identity, UI/UX, motion graphics, and high-converting creative assets.</p></article>
+        <article class="service glass"><div class="icon">🎬</div><h4>Video Editing & Reels</h4><p>Short-form content, YouTube editing, motion graphics, subtitles, and ad video creative.</p></article>
+        <article class="service glass"><div class="icon">📍</div><h4>Local SEO & Google Ranking</h4><p>Google Business optimization, maps ranking, reputation management, and local search visibility.</p></article>
+      </div>
+    </section>
+    <section class="process container" id="process">
+      <h2 class="section-heading">Our Process</h2>
+      <p class="section-sub"><strong>Strategy → Development → Marketing → Growth → Scale</strong></p>
+      <div class="features">
+        <div class="feature glass"><h3>Strategy</h3><p>Analyze goals, audience, and competition to build a growth roadmap.</p></div>
+        <div class="feature glass"><h3>Development</h3><p>Create digital systems, websites, and automation that scale with your business.</p></div>
+        <div class="feature glass"><h3>Marketing</h3><p>Launch ads, content, and social campaigns that generate engagement and leads.</p></div>
+        <div class="feature glass"><h3>Growth</h3><p>Optimize campaigns, boost visibility, and increase conversions with data-driven action.</p></div>
+        <div class="feature glass"><h3>Scale</h3><p>Expand performance across channels while maintaining brand consistency.</p></div>
+      </div>
+    </section>
+    <section class="stats container">
+      <div class="stat-card glass"><h3>Projects Completed</h3><div class="num" data-target="350">0</div></div>
+      <div class="stat-card glass"><h3>Happy Clients</h3><div class="num" data-target="120">0</div></div>
+      <div class="stat-card glass"><h3>Avg ROI</h3><div class="num" data-target="120">0%</div></div>
+    </section>
+    <section class="clients container" id="clients">
+      <h2 class="section-heading">Trusted By Modern Brands</h2>
+      <p class="section-sub">A curated launchpad for companies that demand world-class design and performance.</p>
+      <div class="client-grid">
+        <div class="client-logo">LUXE</div>
+        <div class="client-logo">VIVID</div>
+        <div class="client-logo">NOVA</div>
+        <div class="client-logo">ORBIT</div>
+        <div class="client-logo">ECHO</div>
+      </div>
+      <div class="testimonial-row">
+        <div class="testimonial-card glass"><div class="testimonial-header"><div class="avatar">AL</div><div><div class="testimonial-name">Aalia Khan</div><div class="testimonial-role">Brand Manager, NOVA</div></div></div><div class="testimonial-stars">★★★★★</div><p class="testimonial-copy">Digital Vistara turned our launch into a premium digital experience with measurable ROI and elegant storytelling.</p></div>
+        <div class="testimonial-card glass"><div class="testimonial-header"><div class="avatar">JK</div><div><div class="testimonial-name">Jai Kapoor</div><div class="testimonial-role">Founder, ORBIT</div></div></div><div class="testimonial-stars">★★★★★</div><p class="testimonial-copy">Their campaigns combined beautiful creative with technical rigor—we scaled faster than expected.</p></div>
+        <div class="testimonial-card glass"><div class="testimonial-header"><div class="avatar">SN</div><div><div class="testimonial-name">Sara Noor</div><div class="testimonial-role">CMO, ECHO</div></div></div><div class="testimonial-stars">★★★★★</div><p class="testimonial-copy">A futuristic, luxurious website that truly matched our brand vision and drove immediate conversions.</p></div>
+      </div>
+    </section>
+    <section class="contact container" id="contact">
+      <h2 class="section-heading">Contact Us</h2>
+      <p class="section-sub">Reach out for a free consultation and a complete digital growth plan.</p>
+      <div class="contact-grid">
+        <form class="contact-form glass" id="contactForm">
+          <label>Name<input required type="text" placeholder="Your name"></label>
+          <label>Email<input required type="email" placeholder="digitalvistara.in@gmail.com"></label>
+          <label>Message<textarea required placeholder="Tell us about your project"></textarea></label>
+          <button class="btn primary" type="submit">Send Message</button>
+        </form>
+        <div class="contact-details glass">
+          <h4>Connect with us</h4>
+          <p>📩 Email: <a href="mailto:digitalvistara.in@gmail.com" style="color:inherit; text-decoration:underline;">digitalvistara.in@gmail.com</a></p>
+          <p>📱 Phone: <a href="tel:+919772566884" style="color:inherit; text-decoration:underline;">+91 97725 66884</a></p>
+          <p>📱 Phone: <a href="tel:+918809092662" style="color:inherit; text-decoration:underline;">+91 88090 92662</a></p>
+          <p>Instagram: <a href="https://instagram.com/digitalvistara.in" target="_blank" style="color:inherit; text-decoration:underline;">@digitalvistara.in</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="cta-banner container">
+      <div class="glass">
+        <h3>Launch your premium digital experience today.</h3>
+        <p>Book a free strategy session and build a future-ready brand presence.</p>
+        <div class="actions" style="justify-content:center;margin-top:18px"><a class="btn primary" href="#contact">Book Free Consultation</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer glass">
+    <div class="container"><div>© <span id="year"></span> Digital Vistara — All rights reserved</div><div class="socials">Instagram · LinkedIn · Twitter</div></div>
+  </footer>
+  <div id="cursor" class="cursor"></div>
+  <script src="https://unpkg.com/three@0.154.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/gsap@3.12.2/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.10/dist/lenis.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.24.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.24.0/firebase-firestore-compat.js"></script>
+  <script>
+    // Firebase configuration - replace with your own Firebase project values
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_AUTH_DOMAIN",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_STORAGE_BUCKET",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID",
+      measurementId: "YOUR_MEASUREMENT_ID"
+    };
+    
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    
+    async function handleContactSubmission(event) {
+      event.preventDefault();
+      const form = event.target;
+      const name = form.querySelector('input[type="text"]').value.trim();
+      const email = form.querySelector('input[type="email"]').value.trim();
+      const message = form.querySelector('textarea').value.trim();
+
+      if (!name || !email || !message) {
+        alert('Please fill all fields before submitting.');
+        return;
+      }
+
+      try {
+        await db.collection('contactMessages').add({
+          name,
+          email,
+          message,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        alert('Thank you! Your message has been sent successfully.');
+        form.reset();
+      } catch (error) {
+        console.error('Firebase submission error:', error);
+        alert('Sorry, something went wrong while sending your message.');
+      }
+    }
+
+    window.addEventListener('load', ()=>{const pre=document.getElementById('preloader');if(pre)pre.style.display='none';document.getElementById('year').textContent=new Date().getFullYear();const contactForm=document.getElementById('contactForm');if(contactForm){contactForm.addEventListener('submit', handleContactSubmission);} });
+    const lenis=new Lenis();function raf(t){lenis.raf(t);requestAnimationFrame(raf);}requestAnimationFrame(raf);
+    gsap.registerPlugin(ScrollTrigger);
+    const heroIntro = gsap.timeline({defaults:{duration:1.1,ease:'power3.out'}});
+    heroIntro
+      .from('.hero .display',{y:40,autoAlpha:0,delay:0.2})
+      .from('.hero .sub',{y:24,autoAlpha:0},'-=0.7')
+      .from('.hero .actions',{y:24,autoAlpha:0},'-=0.7')
+      .from('.glass-cards .card',{y:24,autoAlpha:0,stagger:0.15},'-=0.7')
+      .from('.bg-typo',{x:80,autoAlpha:0,scale:1.04},'-=0.9');
+    gsap.utils.toArray('.feature, .service, .stat-card, .card, .timeline-step, .testimonial-card, .contact-form, .contact-details').forEach(el=>{gsap.from(el,{y:24,autoAlpha:0,duration:0.9,stagger:0.06,scrollTrigger:{trigger:el,once:true}});});
+    document.querySelectorAll('.num').forEach(n=>{const target=parseInt(n.dataset.target)||0;let started=false;ScrollTrigger.create({trigger:n,start:'top 90%',onEnter:()=>{if(started)return;started=true;let v=0;const step=Math.ceil(target/60);const t=setInterval(()=>{v+=step;if(v>=target){n.textContent=target;clearInterval(t);}else n.textContent=v;},18);}});});
+    const cursor=document.getElementById('cursor');window.addEventListener('mousemove',e=>{if(!cursor)return;cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';});document.querySelectorAll('a,button,.btn').forEach(el=>{el.addEventListener('mouseenter',()=>{cursor.style.transform='translate(-50%,-50%) scale(1.6)';});el.addEventListener('mouseleave',()=>{cursor.style.transform='translate(-50%,-50%) scale(1)';});});
+    document.querySelectorAll('.btn').forEach(btn=>{btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect();const x=e.clientX-r.left-r.width/2;const y=e.clientY-r.top-r.height/2;btn.style.transform=`translate(${x*0.06}px,${y*0.06}px)`;});btn.addEventListener('mouseleave',()=>{btn.style.transform='translate(0,0)';});});
+    document.getElementById('getStarted').addEventListener('click',()=>{document.querySelector('#services').scrollIntoView({behavior:'smooth'});});
+    document.getElementById('bookConsult').addEventListener('click',()=>{document.querySelector('#contact').scrollIntoView({behavior:'smooth'});});
+
+    /* Digital marketing 3D model (bars, phone, megaphone) */
+    (function(){
+      const canvas = document.getElementById('three-canvas');
+      if(!canvas) return;
+      const scene = new THREE.Scene();
+      const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+      renderer.setSize(innerWidth, innerHeight);
+      const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.1, 1000);
+      camera.position.set(0,1.4,7);
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+      scene.add(ambient);
+      const dir = new THREE.DirectionalLight(0xffffff, 0.9);
+      dir.position.set(5,8,6);
+      scene.add(dir);
+
+      const model = new THREE.Group();
+
+      // Bar chart (3 bars)
+      const barMat = new THREE.MeshStandardMaterial({color:0xC08BA9, metalness:0.2, roughness:0.4});
+      const baseY = -0.8;
+      [0.9, 1.6, 2.5].forEach((h, i) => {
+        const geo = new THREE.BoxGeometry(0.6, h, 0.6);
+        const m = new THREE.Mesh(geo, barMat);
+        m.position.set(-2 + i * 0.95, baseY + h/2 + 0.15, 0);
+        m.castShadow = true;
+        model.add(m);
+      });
+
+      // Phone (simple rounded box approximation)
+      const phoneBody = new THREE.Mesh(new THREE.BoxGeometry(0.9,1.8,0.12), new THREE.MeshStandardMaterial({color:0x111111, metalness:0.3, roughness:0.15}));
+      phoneBody.position.set(1.6, -0.05, 0);
+      phoneBody.castShadow = true;
+      const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.78,1.45), new THREE.MeshBasicMaterial({color:0x0a0a0a}));
+      screen.position.set(1.6, -0.05, 0.07);
+      model.add(phoneBody);
+      model.add(screen);
+
+      // Megaphone (cone + cylinder)
+      const coneMat = new THREE.MeshStandardMaterial({color:0x9A678A, metalness:0.15, roughness:0.35});
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.36,0.9,32), coneMat);
+      cone.rotation.z = -Math.PI/4; cone.position.set(0.2, 0.1, 0.25);
+      const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,0.5,32), new THREE.MeshStandardMaterial({color:0xD9D9D9}));
+      cyl.rotation.x = Math.PI/2; cyl.position.set(-0.05, -0.18, 0.25);
+      model.add(cone); model.add(cyl);
+
+      // subtle floating ring behind
+      const ringGeo = new THREE.TorusGeometry(3.6, 0.06, 16, 120);
+      const ringMat = new THREE.MeshStandardMaterial({color:0xC8A2C0, transparent:true, opacity:0.08});
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI/2.6; ring.position.set(0, -0.5, -1.6);
+      model.add(ring);
+
+      scene.add(model);
+
+      // particle field
+      const partGeo = new THREE.BufferGeometry();
+      const count = 220;
+      const positions = new Float32Array(count * 3);
+      for(let i=0;i<count*3;i++) positions[i] = (Math.random()-0.5) * 12;
+      partGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const partMat = new THREE.PointsMaterial({color:0xF5D6E8, size:0.045, transparent:true, opacity:0.9});
+      const points = new THREE.Points(partGeo, partMat);
+      points.position.y = -0.6;
+      scene.add(points);
+
+      const onResize = ()=>{renderer.setSize(innerWidth, innerHeight);camera.aspect = innerWidth/innerHeight;camera.updateProjectionMatrix();};
+      addEventListener('resize', onResize);
+      onResize();
+
+      let t = 0;
+      const animate = ()=>{
+        t += 0.008;
+        model.rotation.y += 0.0035;
+        model.position.y = Math.sin(t) * 0.06;
+        // slight bar animation
+        model.children.forEach((c, idx) => {
+          if(idx < 3){ c.scale.y = 0.98 + Math.sin(t*1.5 + idx) * 0.03; }
+        });
+        points.rotation.y += 0.0009;
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      };
+      animate();
+    })();
+  </script>
+</body>
+</html>
